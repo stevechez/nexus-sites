@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Core palette — see docs/DESIGN_SYSTEM.md. Keep the accent used sparingly. */
+  --color-ink: #171717;
+  --color-bone: #f4f1eb;
+  --color-surface: #ebe7df;
+  --color-surface-hover: #e2ddd4;
+  --color-accent: #b95d36;
+  --color-accent-soft: #d88a68;
+  --color-stone: #68655f;
+  --color-line: #d8d3ca;
+
+  /* Editorial serif for display type, clean grotesk for body/UI. */
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-dm-serif-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+
+/* Entrance reveal used for the hero and the mobile nav panel. Fill-mode
+   "both" holds the element hidden until its (optionally staggered) delay
+   elapses. Neutralized to near-instant by the reduced-motion rule below. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Visible, on-brand focus state for every interactive element. Form fields
+   use their own underline focus treatment and are intentionally excluded. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
