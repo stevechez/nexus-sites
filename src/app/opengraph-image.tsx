@@ -8,7 +8,7 @@ const HEADLINE = "Your business deserves a better digital presence.";
 
 async function loadDisplayFont(): Promise<ArrayBuffer | null> {
   try {
-    const cssUrl = `https://fonts.googleapis.com/css2?family=DM+Serif+Display&text=${encodeURIComponent(HEADLINE)}`;
+    const cssUrl = `https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&text=${encodeURIComponent(HEADLINE)}`;
     const css = await fetch(cssUrl).then((res) => res.text());
     const match = css.match(/src: url\(([^)]+)\) format\('(?:opentype|truetype)'\)/);
     if (!match) return null;
@@ -31,7 +31,7 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#f4f1eb",
+          backgroundColor: "#0B0C0E",
           padding: "72px",
         }}
       >
@@ -40,7 +40,7 @@ export default async function Image() {
             fontSize: 24,
             fontWeight: 600,
             letterSpacing: "0.1em",
-            color: "#171717",
+            color: "#F5F4F1",
           }}
         >
           STUDIO
@@ -52,7 +52,7 @@ export default async function Image() {
               fontWeight: 600,
               textTransform: "uppercase",
               letterSpacing: "0.15em",
-              color: "#b95d36",
+              color: "#F4A73D",
               marginBottom: 28,
             }}
           >
@@ -60,10 +60,11 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontFamily: fontData ? "DM Serif Display" : "serif",
-              fontSize: 64,
-              lineHeight: 1.05,
-              color: "#171717",
+              fontFamily: fontData ? "Space Grotesk" : "sans-serif",
+              fontWeight: 600,
+              fontSize: 60,
+              lineHeight: 1.08,
+              color: "#F5F4F1",
               maxWidth: 920,
             }}
           >
@@ -75,7 +76,7 @@ export default async function Image() {
     {
       ...size,
       fonts: fontData
-        ? [{ name: "DM Serif Display", data: fontData, style: "normal", weight: 400 }]
+        ? [{ name: "Space Grotesk", data: fontData, style: "normal", weight: 600 }]
         : undefined,
     },
   );
