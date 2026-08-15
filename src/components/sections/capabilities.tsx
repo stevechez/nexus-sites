@@ -20,16 +20,16 @@ const capabilities = [
 
 export function Capabilities() {
   return (
-    <section id="capabilities" className="py-24 lg:py-32">
+    <section id="capabilities" className="bg-canvas py-24 lg:py-32">
       <Container>
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-signal">
             Capabilities
           </p>
-          <h2 className="mt-5 text-5xl font-medium tracking-[-0.04em] sm:text-6xl">
+          <h2 className="mt-5 text-5xl font-semibold tracking-[-0.02em] text-ink sm:text-6xl">
             What we build.
           </h2>
-          <p className="mt-5 text-sm leading-6 text-stone">
+          <p className="mt-5 text-sm leading-6 text-muted">
             Three ways we turn the problems above into leverage.
           </p>
         </div>
@@ -39,9 +39,9 @@ export function Capabilities() {
               key={number}
               className="grid gap-6 py-10 md:grid-cols-[80px_1fr_1.2fr] md:items-start"
             >
-              <span className="text-xs text-stone">{number}</span>
-              <h3 className="text-2xl font-medium">{title}</h3>
-              <p className="max-w-xl text-sm leading-7 text-stone">
+              <span className="font-mono text-xs text-muted">{number}</span>
+              <h3 className="text-2xl font-semibold text-ink">{title}</h3>
+              <p className="max-w-xl text-sm leading-7 text-muted">
                 {description}
               </p>
             </div>
