@@ -2,10 +2,9 @@ import type { SVGProps } from "react";
 import { Container } from "@/components/ui/container";
 
 /**
- * Small abstract marks in the same thin-line language as the hero panel.
- * Not screenshots or product UI — these projects are studio concepts, and
- * the visuals are honest about that (docs/DESIGN_SYSTEM.md prefers
- * diagrams and abstract technical compositions over stock imagery).
+ * Small abstract marks in the same restrained line language as the hero
+ * panel. Not screenshots or product UI — these projects are studio
+ * concepts, and the visuals are honest about that.
  */
 function markProps(props: SVGProps<SVGSVGElement>): SVGProps<SVGSVGElement> {
   return {
@@ -14,7 +13,7 @@ function markProps(props: SVGProps<SVGSVGElement>): SVGProps<SVGSVGElement> {
     stroke: "currentColor",
     strokeWidth: 1.5,
     strokeLinecap: "round",
-    className: "h-12 w-auto text-ink/60",
+    className: "h-12 w-auto text-muted",
     ...props,
   };
 }
@@ -91,45 +90,45 @@ const projects = [
 
 export function Work() {
   return (
-    <section id="work" className="border-t border-line py-24 lg:py-32">
+    <section id="work" className="border-t border-line bg-canvas py-24 lg:py-32">
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-signal">
               Selected work
             </p>
-            <h2 className="mt-5 text-5xl font-medium tracking-[-0.04em] sm:text-6xl">
+            <h2 className="mt-5 text-5xl font-semibold tracking-[-0.02em] text-ink sm:text-6xl">
               Built to solve.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-stone">
+          <p className="max-w-md text-sm leading-6 text-muted">
             Concepts built in-house to prove an idea works before we bring
             it to a client. No client work is shown here yet.
           </p>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] border border-line bg-line md:grid-cols-3">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
           {projects.map((project) => (
             <article
               key={project.number}
               className="group flex min-h-[420px] flex-col bg-surface p-7 transition-colors hover:bg-surface-hover sm:p-9"
             >
-              <div className="flex items-center justify-between text-xs text-stone">
-                <span>{project.number}</span>
-                <span>{project.type}</span>
+              <div className="flex items-center justify-between text-xs text-muted">
+                <span className="font-mono">{project.number}</span>
+                <span className="font-mono">{project.type}</span>
               </div>
-              <div className="mt-10 flex h-24 items-center rounded-xl border border-line/70 px-6">
+              <div className="mt-10 flex h-24 items-center rounded-xl border border-line px-6">
                 <project.Mark />
               </div>
               <div className="mt-10 flex-1">
-                <h3 className="text-3xl font-medium tracking-tight">
+                <h3 className="text-3xl font-semibold tracking-tight text-ink">
                   {project.title}
                 </h3>
-                <p className="mt-5 text-sm leading-6 text-stone">
+                <p className="mt-5 text-sm leading-6 text-muted">
                   {project.description}
                 </p>
               </div>
               <div className="mt-8">
-                <span className="inline-flex rounded-full border border-line px-3 py-1 text-xs text-stone transition-colors group-hover:border-accent group-hover:text-accent">
+                <span className="inline-flex rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors group-hover:border-signal group-hover:text-signal">
                   Studio concept
                 </span>
               </div>
