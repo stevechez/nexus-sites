@@ -9,12 +9,10 @@ const baseStyles =
   "inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-medium transition duration-200 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50";
 
 const variants = {
-  /** Solid ink — the primary "Start a Project" treatment. */
-  primary: "bg-ink text-bone hover:-translate-y-1",
+  /** Solid signal accent — the primary "Start a Project" treatment. */
+  primary: "bg-signal text-signal-ink hover:-translate-y-1",
   /** Outlined — pairs with primary as "See Our Work". */
-  secondary: "border border-line text-ink hover:bg-ink/5",
-  /** Solid bone — for use on dark or accent-colored section backgrounds. */
-  inverse: "bg-bone text-ink hover:-translate-y-1",
+  secondary: "border border-line text-ink hover:bg-surface",
 } as const;
 
 type Variant = keyof typeof variants;
