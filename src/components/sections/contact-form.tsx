@@ -10,12 +10,7 @@ const initialState: ProjectInquiryState = { status: "idle", message: "" };
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button
-      type="submit"
-      variant="inverse"
-      className="mt-8 w-full"
-      disabled={pending}
-    >
+    <Button type="submit" className="mt-8 w-full" disabled={pending}>
       {pending ? "Sending…" : label}
     </Button>
   );
@@ -28,7 +23,7 @@ export function ContactForm({ ctaLabel }: { ctaLabel: string }) {
     return (
       <div
         role="status"
-        className="flex min-h-[280px] flex-col justify-center rounded-[1.75rem] bg-ink p-6 text-white sm:p-8"
+        className="flex min-h-[280px] flex-col justify-center rounded-2xl bg-surface p-6 text-ink sm:p-8"
       >
         <p className="text-lg font-medium">{state.message}</p>
       </div>
@@ -36,11 +31,8 @@ export function ContactForm({ ctaLabel }: { ctaLabel: string }) {
   }
 
   return (
-    <form
-      action={formAction}
-      className="rounded-[1.75rem] bg-ink p-6 text-white sm:p-8"
-    >
-      <label className="block text-sm text-white/65" htmlFor="email">
+    <form action={formAction} className="rounded-2xl bg-surface p-6 text-ink sm:p-8">
+      <label className="block text-sm text-muted" htmlFor="email">
         Email
       </label>
       <input
@@ -49,9 +41,9 @@ export function ContactForm({ ctaLabel }: { ctaLabel: string }) {
         type="email"
         required
         placeholder="you@company.com"
-        className="mt-2 w-full border-b border-white/20 bg-transparent px-0 py-4 text-base outline-none placeholder:text-white/30 focus:border-white"
+        className="mt-2 w-full border-b border-line bg-transparent px-0 py-4 text-base text-ink outline-none placeholder:text-muted focus:border-signal"
       />
-      <label className="mt-7 block text-sm text-white/65" htmlFor="message">
+      <label className="mt-7 block text-sm text-muted" htmlFor="message">
         What are you trying to improve?
       </label>
       <textarea
@@ -61,10 +53,10 @@ export function ContactForm({ ctaLabel }: { ctaLabel: string }) {
         required
         minLength={10}
         placeholder="A few sentences is plenty."
-        className="mt-2 w-full resize-none border-b border-white/20 bg-transparent px-0 py-4 text-base outline-none placeholder:text-white/30 focus:border-white"
+        className="mt-2 w-full resize-none border-b border-line bg-transparent px-0 py-4 text-base text-ink outline-none placeholder:text-muted focus:border-signal"
       />
       {state.status === "error" && (
-        <p role="alert" className="mt-4 text-sm text-accent-soft">
+        <p role="alert" className="mt-4 text-sm text-signal">
           {state.message}
         </p>
       )}
