@@ -1,19 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Core palette — see docs/DESIGN_SYSTEM.md. Keep the accent used sparingly. */
-  --color-ink: #171717;
-  --color-bone: #f4f1eb;
-  --color-surface: #ebe7df;
-  --color-surface-hover: #e2ddd4;
-  --color-accent: #b95d36;
-  --color-accent-soft: #d88a68;
-  --color-stone: #68655f;
-  --color-line: #d8d3ca;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
 
-  /* Editorial serif for display type, clean grotesk for body/UI. */
-  --font-sans: var(--font-manrope);
-  --font-display: var(--font-dm-serif-display);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* Dark is the default and the primary Signal theme (docs/superpowers/specs/2026-08-14-signal-design-system-design.md). */
+:root,
+[data-theme="dark"] {
+  --canvas: #0b0c0e;
+  --surface: #16171b;
+  --surface-hover: #1c1e23;
+  --ink: #f5f4f1;
+  --muted: rgba(245, 244, 241, 0.6);
+  --line: rgba(255, 255, 255, 0.1);
+  --signal: #f4a73d;
+  --signal-ink: #0b0c0e;
+}
+
+[data-theme="light"] {
+  --canvas: #fafaf8;
+  --surface: #ffffff;
+  --surface-hover: #f1f0ec;
+  --ink: #0b0c0e;
+  --muted: rgba(11, 12, 14, 0.6);
+  --line: rgba(11, 12, 14, 0.1);
+  --signal: #b5751b;
+  --signal-ink: #fafaf8;
 }
 
 * {
@@ -26,21 +49,22 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bone);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-bone);
+  background: var(--color-signal);
+  color: var(--color-signal-ink);
 }
 
 /* Entrance reveal used for the hero and the mobile nav panel. Fill-mode
@@ -66,7 +90,7 @@ button {
    use their own underline focus treatment and are intentionally excluded. */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-signal);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -81,6 +105,10 @@ button:focus-visible {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body {
     transition-duration: 0.01ms !important;
   }
 }
