@@ -1618,7 +1618,7 @@ git commit -m "feat(signal): rebuild error/not-found pages and generated OG/icon
 
 - [ ] **Step 1: Grep for any leftover old-token references**
 
-Run: `grep -rn "bg-ink\|bg-bone\|text-accent\|text-stone\|DM_Serif_Display\|Manrope\|font-family:.*Georgia" src/`
+Run: `grep -rn "bg-ink\|bg-bone\|bg-accent\|text-accent\|border-accent\|accent-soft\|text-stone\|DM_Serif_Display\|Manrope\|font-family:.*Georgia" src/`
 Expected: No matches. If any appear, fix them in the relevant file before continuing.
 
 - [ ] **Step 2: Final lint and build**
